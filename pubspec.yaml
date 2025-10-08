@@ -1,24 +1,39 @@
 name: firebase_notifications_handler
-description: Simple notifications handler which provides callbacks like onTap which really make it easy to handle notification taps and a lot more.
-version: 1.1.0
+description: Easy-to-use Firebase notifications handler with built-in local notifications support, allowing your app to display notifications in the foreground without extra setup.
+version: 2.0.2+1
 homepage: https://github.com/rithik-dev/firebase_notifications_handler
+repository: https://github.com/rithik-dev/firebase_notifications_handler
+issue_tracker: https://github.com/rithik-dev/firebase_notifications_handler/issues
+# documentation: https://github.com/rithik-dev/firebase_notifications_handler/blob/master/README.md
+topics: 
+  - flutter
+  - firebase
+  - messaging
+  - notifications
+  - push-notifications
 
 environment:
-  sdk: '>=3.1.3 <4.0.0'
-  flutter: ">=1.17.0"
+  # constraints from http, path_provider, firebase_messaging, flutter_local_notifications dependencies
+  sdk: ^3.3.0
+  flutter: '>=3.19.0'
+
+scripts:
+  pre_publish: dart format .; flutter pub publish --dry-run
+  publish_skip_validation: flutter pub publish --skip-validation
+  publish: flutter pub publish
 
 dependencies:
   flutter:
     sdk: flutter
 
-  http: ^1.1.2
-  path_provider: ^2.1.1
-  firebase_messaging: ^14.7.10
-  flutter_local_notifications: ^16.3.0
+  http: ^1.2.2
+  path_provider: ^2.1.4
+  firebase_core: ^4.1.1
+  firebase_messaging: ^16.0.2
+  flutter_local_notifications: ^18.0.1
 
 dev_dependencies:
-  flutter_lints: ^2.0.1
+  flutter_lints: ^5.0.0
 
 false_secrets:
-  - /example/android/app/google-services.json
   - /example/lib/firebase_options.dart
